@@ -1,6 +1,18 @@
-def total_resistance(self):
+from wall import Wall
+from environment import Environment
+
+
+class HeatTransfer:
+    def __init__(self, wall, environment):
+        self.wall = wall
+        self.environment = environment
+
+    def total_resistance(self):
         R_wall = self.wall.conduction_resistance()
-        R_convection = 1 / (self.environment.h * self.wall.area)
+
+        R_convection = 1 / (
+            self.environment.h * self.wall.area
+        )
 
         return R_wall + R_convection
 
