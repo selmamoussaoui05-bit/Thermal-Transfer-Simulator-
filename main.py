@@ -11,6 +11,33 @@ from heat_transfer import HeatTransfer
 from materials import Materials
 
 
+# Input validation functions
+
+def get_positive_number(message):
+    while True:
+        try:
+            value = float(input(message))
+
+            if value > 0:
+                return value
+            else:
+                print("Please enter a number greater than zero.")
+
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+
+
+def get_number(message):
+    while True:
+        try:
+            return float(input(message))
+
+        except ValueError:
+            print("Invalid input! Please enter a number.")
+
+
+# Main program
+
 print("Welcome to WallTherm!")
 print("======================")
 
@@ -26,6 +53,7 @@ conductivity = materials.get_conductivity(material_name)
 
 
 if conductivity is None:
+
     print("Invalid material selection!")
 
 else:
@@ -33,16 +61,16 @@ else:
     # Wall properties
     print("\n--- Wall Properties ---")
 
-    thickness = float(input("Wall thickness (m): "))
-    area = float(input("Wall area (m2): "))
+    thickness = get_positive_number("Wall thickness (m): ")
+    area = get_positive_number("Wall area (m2): ")
 
 
     # Environment properties
     print("\n--- Environment Properties ---")
 
-    indoor_temp = float(input("Indoor temperature (°C): "))
-    outdoor_temp = float(input("Outdoor temperature (°C): "))
-    h = float(input("Convection coefficient (W/m2.K): "))
+    indoor_temp = get_number("Indoor temperature (°C): ")
+    outdoor_temp = get_number("Outdoor temperature (°C): ")
+    h = get_positive_number("Convection coefficient (W/m2.K): ")
 
 
     # Create objects
@@ -117,5 +145,4 @@ else:
     plt.show()
 
 
-   
-    
+
